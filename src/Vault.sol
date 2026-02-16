@@ -1,8 +1,12 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.20;
 
-contract Vault {
+import "@openzeppelin/contracts/access/Ownable.sol";
+
+contract Vault is Ownable {
     mapping(address => uint256) public balances;
+
+    constructor() Ownable(msg.sender) {}
 
     function deposit() external payable {
         balances[msg.sender] += msg.value;
